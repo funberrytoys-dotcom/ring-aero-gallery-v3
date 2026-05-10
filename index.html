@@ -289,10 +289,10 @@ const EXIF = (() => {
     for (let n = start; n < start + length; n++) outstr += String.fromCharCode(buffer.getUint8(n));
     return outstr;
   }
-  function getImageData(img) {
+  function getImageData(buffer) {
     let orientation = 1;
     try {
-      const result = findEXIFinJPEG(img.src);
+      const result = findEXIFinJPEG(buffer);
       if (result && result.file && result.file.Orientation) orientation = result.file.Orientation;
     } catch(e) {}
     return orientation;
